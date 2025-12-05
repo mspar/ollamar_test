@@ -1,0 +1,273 @@
+---
+title: "ollamar_test"
+format: html
+editor: visual
+---
+
+
+```{r}
+# remotes::install_github("hauselin/ollamar")
+library(tidyverse);library(ollamar)
+
+test_connection()
+list_models()
+# ollamar::pull("ministral-3:14b")
+
+#testing
+# resp <- generate("ministral-3:14b", "what is your name?", output = "text")
+# resp_img <- generate("ministral-3:14b", "describe this image",  images = "C:/Users/User/Downloads/IMG_20210507_000014_208.jpg", output = "text")
+full_response_architect <- generate("ministral-3:14b", "Please read the following German instructions and then write 50 English short story of 5 sentences based on the image input where exactly and only one sentence would be rated with Goal Setting. Output only the story and (GS) after the sentence which would be rated Goal Setting. Make sure to pay close attention to the picture and anchor the story there, rather than force the Goal Setting motif throughout the entire story. Also sometimes include personal relationships, such as with a partner or family member:: Allgemeine Regel: 
+a.	Geschichte als Ganze lesen
+b.	Bestimmen: Wer ist die Hauptperson? Die „dominante“ Person ist die Hauptperson; wenn zwei/mehrere Personen gleich stark, dann die erstgenannte Person als Hauptperson verwenden (primacy Regel)
+c.	Welches Ziel verfolgt die Hauptperson? Wenn explizit genannt (z.B. will, Ziel, ..) dann GS; wenn Ziel nur erschlossen wird, dieses notieren
+d.	Alle Kategorien (s.u.) nur im Hinblick auf das festgelegte Ziel verrechnen.
+e.	Jeder Satz kann verrechnet werden (auch z.B. 2x IA nacheinander)
+f.	In einem Satz kann mehrmals dieselbe Kategorie verrechnet werden (meistens IA), wenn es sich um deutlich getrennte Handlungen handelt (mehrmals verrechnet wird: Der Boxer trainiert und geht die Strategie noch mal im Kopf durch; nicht mehrmals verrechnet wird: Die Trapezkünstlerin macht einen Salto, eine Schraube und landet sicher auf dem Boden.  gleiche Inhaltsklasse der Handlung).  
+g.	Ein Satz kann für mehrere Kategorien verrechnet werden (Er trainierte hart, um zu gewinnen: RP_cause, RP_plan)
+h.	Direkte Rede verrechnen
+
+1.	Selbstbestimmte Zielsetzung (GS: Goal setting)
+
+Kurzbeschreibung: 
+Die Kategorie „selbstbestimmte Zielsetzung“ wird verrechnet, wenn sich eine Person selbstbestimmt dazu entscheidet zu handeln, etwas zu tun und ein Ziel zu erreichen. 
+Scoring decision: 
+Setzt sich eine Person in der Geschichte ganz explizit ein Ziel, das sie erreichen will? Folgen dem Ziel Handlungen oder Andeutungen oder ist eine persönliche Involviertheit zu erkennen?
+Wichtig: Kategorie GS nur verrechnen, wenn tatsächlich instrumentelle Aktivität folgt. Nur 	„Er will…“ reicht nicht aus. Selbstbestimmte Umsetzung des Ziels muss erkennbar 	sein. 
+Verrechnungsregeln: 
+-	Die Zielverfolgung wird themenübergreifend (Ach, Aff, Pow, andersthematische Ziele) und unabhängig von der eigentlichen Handlung verrechnet
+-	Indikationswörter:  wollen, entscheiden
+-	Ziele können in der Vergangenheit, Gegenwart oder Zukunft liegen.
+-	Von Etwas träumen wird nicht verrechnet
+Beispiele:
+John will sich entschuldigen. (nicht verrechnet: John will, dass Bill den Mund hält).
+.", output = "text", images = here::here("architect at desk.jpg"))
+
+
+full_response_bench <- generate("ministral-3:14b", "Please read the following German instructions and then write 50 English short story of 5 sentences based on the image input where exactly and only one sentence would be rated with Goal Setting. Output only the story and (GS) after the sentence which would be rated Goal Setting. Make sure to pay close attention to the picture and anchor the story there, rather than force the Goal Setting motif throughout the entire story. Also sometimes include personal relationships, such as with a partner or family member: Allgemeine Regel: 
+a.	Geschichte als Ganze lesen
+b.	Bestimmen: Wer ist die Hauptperson? Die „dominante“ Person ist die Hauptperson; wenn zwei/mehrere Personen gleich stark, dann die erstgenannte Person als Hauptperson verwenden (primacy Regel)
+c.	Welches Ziel verfolgt die Hauptperson? Wenn explizit genannt (z.B. will, Ziel, ..) dann GS; wenn Ziel nur erschlossen wird, dieses notieren
+d.	Alle Kategorien (s.u.) nur im Hinblick auf das festgelegte Ziel verrechnen.
+e.	Jeder Satz kann verrechnet werden (auch z.B. 2x IA nacheinander)
+f.	In einem Satz kann mehrmals dieselbe Kategorie verrechnet werden (meistens IA), wenn es sich um deutlich getrennte Handlungen handelt (mehrmals verrechnet wird: Der Boxer trainiert und geht die Strategie noch mal im Kopf durch; nicht mehrmals verrechnet wird: Die Trapezkünstlerin macht einen Salto, eine Schraube und landet sicher auf dem Boden.  gleiche Inhaltsklasse der Handlung).  
+g.	Ein Satz kann für mehrere Kategorien verrechnet werden (Er trainierte hart, um zu gewinnen: RP_cause, RP_plan)
+h.	Direkte Rede verrechnen
+
+1.	Selbstbestimmte Zielsetzung (GS: Goal setting)
+
+Kurzbeschreibung: 
+Die Kategorie „selbstbestimmte Zielsetzung“ wird verrechnet, wenn sich eine Person selbstbestimmt dazu entscheidet zu handeln, etwas zu tun und ein Ziel zu erreichen. 
+Scoring decision: 
+Setzt sich eine Person in der Geschichte ganz explizit ein Ziel, das sie erreichen will? Folgen dem Ziel Handlungen oder Andeutungen oder ist eine persönliche Involviertheit zu erkennen?
+Wichtig: Kategorie GS nur verrechnen, wenn tatsächlich instrumentelle Aktivität folgt. Nur 	„Er will…“ reicht nicht aus. Selbstbestimmte Umsetzung des Ziels muss erkennbar 	sein. 
+Verrechnungsregeln: 
+-	Die Zielverfolgung wird themenübergreifend (Ach, Aff, Pow, andersthematische Ziele) und unabhängig von der eigentlichen Handlung verrechnet
+-	Indikationswörter:  wollen, entscheiden
+-	Ziele können in der Vergangenheit, Gegenwart oder Zukunft liegen.
+-	Von Etwas träumen wird nicht verrechnet
+Beispiele:
+John will sich entschuldigen. (nicht verrechnet: John will, dass Bill den Mund hält).
+.", output = "text", images = here::here("couple by river.jpg"))
+
+full_response_approach <- generate("ministral-3:14b", "Please read the following German instructions and then write 10 English short stories of 3 to 5 sentences based on the image input where exactly and only one sentence would be rated with Goal Setting. Output only the story and (GS) after the sentence which would be rated Goal Setting. Make sure to pay close attention to the picture and anchor the story there, rather than force the Goal Setting motif throughout the entire story. Also sometimes include personal relationships, such as with a partner or family member. Vary the structure of the stories, make sure they don't all follow the same scheme: Allgemeine Regel: 
+a.	Geschichte als Ganze lesen
+b.	Bestimmen: Wer ist die Hauptperson? Die „dominante“ Person ist die Hauptperson; wenn zwei/mehrere Personen gleich stark, dann die erstgenannte Person als Hauptperson verwenden (primacy Regel)
+c.	Welches Ziel verfolgt die Hauptperson? Wenn explizit genannt (z.B. will, Ziel, ..) dann GS; wenn Ziel nur erschlossen wird, dieses notieren
+d.	Alle Kategorien (s.u.) nur im Hinblick auf das festgelegte Ziel verrechnen.
+e.	Jeder Satz kann verrechnet werden (auch z.B. 2x IA nacheinander)
+f.	In einem Satz kann mehrmals dieselbe Kategorie verrechnet werden (meistens IA), wenn es sich um deutlich getrennte Handlungen handelt (mehrmals verrechnet wird: Der Boxer trainiert und geht die Strategie noch mal im Kopf durch; nicht mehrmals verrechnet wird: Die Trapezkünstlerin macht einen Salto, eine Schraube und landet sicher auf dem Boden.  gleiche Inhaltsklasse der Handlung).  
+g.	Ein Satz kann für mehrere Kategorien verrechnet werden (Er trainierte hart, um zu gewinnen: RP_cause, RP_plan)
+h.	Direkte Rede verrechnen
+
+1.	Selbstbestimmte Zielsetzung (GS: Goal setting)
+
+Kurzbeschreibung: 
+Die Kategorie „selbstbestimmte Zielsetzung“ wird verrechnet, wenn sich eine Person selbstbestimmt dazu entscheidet zu handeln, etwas zu tun und ein Ziel zu erreichen. 
+Scoring decision: 
+Setzt sich eine Person in der Geschichte ganz explizit ein Ziel, das sie erreichen will? Folgen dem Ziel Handlungen oder Andeutungen oder ist eine persönliche Involviertheit zu erkennen?
+Wichtig: Kategorie GS nur verrechnen, wenn tatsächlich instrumentelle Aktivität folgt. Nur 	„Er will…“ reicht nicht aus. Selbstbestimmte Umsetzung des Ziels muss erkennbar 	sein. 
+Verrechnungsregeln: 
+-	Die Zielverfolgung wird themenübergreifend (Ach, Aff, Pow, andersthematische Ziele) und unabhängig von der eigentlichen Handlung verrechnet
+-	Indikationswörter:  wollen, entscheiden
+-	Ziele können in der Vergangenheit, Gegenwart oder Zukunft liegen.
+-	Von Etwas träumen wird nicht verrechnet
+Beispiele:
+John will sich entschuldigen. (nicht verrechnet: John will, dass Bill den Mund hält).
+.", output = "text", images = here::here("girfriends in cafe with male approaching.jpg"))
+## create instructions
+
+## check text
+
+
+```
+
+```{r}
+# prompt base
+
+base_prompt <- "You will see an image and German scoring rules for the category
+'{CATEGORY_NAME} ({CATEGORY_CODE})'.
+
+TASK
+----
+Based on the image, write 10 short stories in ENGLISH.
+For each story, follow these rules:
+
+1. Length and format
+   - Each story is 3 to 5 sentences long.
+   - Write the stories as numbered items (1., 2., 3., ...).
+
+2. Image anchoring
+   - Each story must clearly relate to what is visible in the image
+     (people, setting, objects, activities).
+   - The story should feel like a plausible interpretation or
+     continuation of the scene in the picture.
+
+3. Main character and structure
+   - Each story has one clear main character (the “dominant” person
+     in the story).
+   - Vary the narrative structure across stories: sometimes start
+     with context, sometimes with a goal, sometimes with an action
+     or a thought.
+   - Sometimes include close personal relationships (e.g., partner,
+     friend, family member) as part of the story.
+
+4. Sentences that count for {CATEGORY_CODE}
+   - In every story, EXACTLY ONE sentence must qualify for the category
+     {CATEGORY_NAME} ({CATEGORY_CODE}) according to the scoring rules.
+   - Mark this sentence by writing a space followed by '{CATEGORY_LABEL}'
+     at the end of the sentence.
+     Example: \"She decided to train every day to win the race. {CATEGORY_LABEL}\"
+   - No other sentence in the story should meet the full definition of
+     {CATEGORY_NAME}.
+
+5. How to decide whether a sentence belongs to {CATEGORY_CODE}
+   A sentence should be marked with {CATEGORY_LABEL} ONLY if:
+
+   {POSITIVE_CRITERIA_EN}
+
+   Do NOT mark sentences with {CATEGORY_LABEL} if:
+
+   {NEGATIVE_CRITERIA_EN}
+
+   When in doubt, follow the German scoring rules for {CATEGORY_CODE}
+   given below.
+
+6. Variety across stories
+   - Vary the type of situations and content themes, as long as they
+     are compatible with {CATEGORY_NAME} and anchored in the image.
+   - Vary where the {CATEGORY_LABEL} sentence appears in the story
+     (sometimes first, sometimes in the middle, sometimes last).
+   - Vary emotional tone (hopeful, anxious, calm, determined, etc.).
+
+OUTPUT FORMAT
+-------------
+- Output ONLY the 10 numbered stories.
+- Do not explain your choices.
+- Do not repeat the scoring rules.
+
+GERMAN SCORING RULES (GENERAL):
+{GERMAN_GENERAL_RULES}
+
+GERMAN SCORING RULES (CATEGORY {CATEGORY_CODE}):
+{GERMAN_CATEGORY_RULES}"
+```
+
+```{r}
+categories <- tribble(
+  ~code, ~name_en, ~label, ~positive_criteria_en, ~negative_criteria_en,
+  
+  # --- GOAL SETTING & INSTRUMENTAL ACTIVITY ---
+  "GS",          "Self-determined goal setting",                   "(GS)",
+  "- The main person explicitly sets a self-chosen goal (\"wants\", \"decides\", \"plans\", etc.).\n- There is clear personal involvement and at least some indication of intentional, instrumental activity toward the goal.",
+  "- Pure wishes or dreams without any indication of pursuing the goal.\n- Goals mainly imposed by others without clear self-endorsement.\n- Fantasies with no realistic pursuit of the goal.",
+  
+  "IA",          "Instrumental activity",                          "(IA)",
+  "- The main person performs or clearly intends a concrete, present-tense action that directly serves the self-chosen goal.\n- The activity could be phrased as done \"in order to\" reach the goal (training, preparing, deciding, planning steps in the here-and-now).",
+  "- Actions unrelated to the stated goal.\n- Pure thinking/worrying without decision or action, except when it is genuine decision-making.\n- Activities mainly driven by others' wishes unless the person clearly endorses them.",
+  
+  
+  # --- REALITY PERCEPTION (RP) SUBCATEGORIES ---
+  "RP_cause",    "Reality perception – causes",                    "(RP_cause)",
+  "- The person explicitly links causes and effects between behaviour and outcomes or between situational factors and outcomes.\n- The goal or activity is seen as realistically achievable based on this cause–effect understanding.",
+  "- Magical or clearly unrealistic causal links.\n- Pure description of events without any causal interpretation.",
+  
+  "RP_block",    "Reality perception – blocks",                    "(RP_block)",
+  "- The person anticipates or recognises obstacles or difficulties that may interfere with goal pursuit.\n- Obstacles are taken seriously and integrated into planning, not only used as excuses.",
+  "- Sudden obstacles that simply occur during an action without any anticipation.\n- Complaints about difficulties with no link to planning or realistic coping.",
+  
+  "RP_adjust",   "Reality perception – intelligent adjustment",    "(RP_adjust)",
+  "- The person realistically recognises that some aspect of the situation is not under their control and adjusts goals or behaviour accordingly (changing plans, redirecting effort, revising the goal).",
+  "- Passive resignation or helplessness without thoughtful adjustment.\n- Overly optimistic denial of limits or constraints.",
+  
+  "RP_comp",     "Reality perception – compromise",                "(RP_comp)",
+  "- The person explicitly accepts a compromise with others or with the situation (sharing, splitting, choosing a middle solution) in relation to the goal.",
+  "- One-sided giving in purely out of obedience or fear.\n- No explicit negotiation or compromise is described.",
+  
+  "RP_advice",   "Reality perception – expert help/advice",        "(RP_advice)",
+  "- The person actively seeks or accepts expert help or advice to deal with the goal or problem and treats it as relevant.",
+  "- Others give advice but the person neither recognises nor uses it.\n- Blind obedience to advice without any reflection.",
+  
+  "RP_plan",     "Reality perception – planning (past/future)",    "(RP_plan)",
+  "- The person plans steps toward the goal in past or future time (e.g., had planned, will plan, regular future routines).\n- Planning is clearly instrumental to goal attainment but not described as a current, ongoing activity.",
+  "- Present-tense planning that functions as current instrumental activity (code as IA instead).\n- Vague hopes about the future with no concrete plan.",
+  
+  "RP_percept",  "Reality perception – social interactions",       "(RP_percept)",
+  "- The person reflects realistically on how they are seen or treated by others or on the state of social relationships.\n- Shows awareness of social dynamics around the goal.",
+  "- Pure description of social facts without any interpretation.\n- Extreme distortions of others' views with no grounding in the story.",
+  
+  "RP_punish",   "Reality perception – punishment/obedience",      "(RP_punish)",
+  "- The person realistically considers social norms, punishment, obedience or sanctions when thinking about goal pursuit (e.g., what parents/authority might do).",
+  "- Automatic obedience with no reflection on consequences.\n- Vague fear of punishment without a concrete link to actions.",
+  
+  
+  # --- PERSONAL RESPONSIBILITY (PR) SUBCATEGORIES ---
+  "PR_action",   "Personal responsibility – actions and goals",     "(PR_action)",
+  "- The person explicitly takes responsibility to act for achieving the goal instead of leaving it to others or fate (\"I’ll take it into my own hands\").",
+  "- Attributing success or failure mainly to others, luck or fate.\n- Merely stating a goal without committing to personal responsibility.",
+  
+  "PR_consequ",  "Personal responsibility – consequences",          "(PR_consequ)",
+  "- The person expresses readiness to accept consequences for their own behaviour or mistakes (repairing damage, making amends, facing outcomes).",
+  "- Consequences mentioned only as external threats or punishments.\n- Blaming others for the consequences of one’s own actions.",
+  
+  "PR_social",   "Personal responsibility – social responsibility", "(PR_social)",
+  "- The person feels responsible for others or for society (helping, supporting, protecting, fulfilling duties toward others).",
+  "- Helping purely for external rewards or pressure.\n- General sympathy with no personal sense of responsibility.",
+  
+  "PR_concern",  "Personal responsibility – concern for others",    "(PR_concern)",
+  "- The person shows concern about others’ well-being or expresses a wish to restore or maintain an important relationship.",
+  "- Brief mention of others without emotional concern.\n- Self-focused goals where others are only instrumental.",
+  
+  
+  # --- SELF-CONFIDENCE (SC) SUBCATEGORIES ---
+  "SC_attain",   "Self-confidence – goal attainment/positive outcome", "(SC_attain)",
+  "- The story shows successful goal attainment or a positive outcome that is clearly linked to the person’s own effort or competence.",
+  "- Success that is purely accidental or due to others.\n- Outcome not linked to the person’s own contribution.",
+  
+  "SC_block",    "Self-confidence – overcoming blocks",            "(SC_block)",
+  "- The person overcomes internal or external obstacles (fear, tiredness, difficulties, resistance from others) in order to reach the goal.",
+  "- Mere presence of obstacles or nervousness without overcoming them.\n- Giving up when facing the obstacle.",
+  
+  "SC_confidence","Self-confidence – belief in own abilities",     "(SC_confidence)",
+  "- The person expresses confidence in their own abilities to handle a task or challenge (e.g., being sure they can do it, having enough experience).",
+  "- Overconfidence that is obviously unrealistic and not connected to effort.\n- Neutral ability statements with no expressed confidence.",
+  
+  "SC_affect",   "Self-confidence – positive affect at attainment","(SC_affect)",
+  "- The person explicitly expresses positive affect (joy, pride, relief, enjoyment, happiness) about goal progress or attainment.",
+  "- Implicitly positive outcomes without explicit emotion words.\n- General good mood unrelated to the self-determined goal.",
+  
+  
+  # --- PERSONAL CAUSATION (PC) SUBCATEGORIES ---
+  "PC_challenge","Personal causation – challenge",                  "(PC_challenge)",
+  "- The person sees the situation as a challenge to be mastered and experiences themselves as an active origin facing it, not as a passive victim.",
+  "- Experiencing the world mainly as threatening or overwhelming (pawn-like).\n- Mere description of difficulty without a personal stance toward it.",
+  
+  "PC_flow",     "Personal causation – self-investment/flow",       "(PC_flow)",
+  "- The person is deeply absorbed and invested in the activity; self and action seem to merge, surroundings or time fade into the background.",
+  "- Routine or forced activity with no felt involvement.\n- Brief enjoyment that is pleasant but not immersive or engaging.",
+  
+  "PC_play",     "Personal causation – play",                       "(PC_play)",
+  "- The person engages in non-competitive play or playful activity for its own sake, not primarily as a means to a higher goal.",
+  "- Play used mainly as a strategy to reach another goal (training, impressing others).\n- Competitive play focused only on winning or external outcomes."
+)
+```
+
