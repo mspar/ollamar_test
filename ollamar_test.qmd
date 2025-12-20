@@ -12,88 +12,88 @@ library(tidyverse);library(ollamar)
 test_connection()
 list_models()
 # ollamar::pull("ministral-3:14b")
-
-#testing
-# resp <- generate("ministral-3:14b", "what is your name?", output = "text")
-# resp_img <- generate("ministral-3:14b", "describe this image",  images = "C:/Users/User/Downloads/IMG_20210507_000014_208.jpg", output = "text")
-full_response_architect <- generate("ministral-3:14b", "Please read the following German instructions and then write 50 English short story of 5 sentences based on the image input where exactly and only one sentence would be rated with Goal Setting. Output only the story and (GS) after the sentence which would be rated Goal Setting. Make sure to pay close attention to the picture and anchor the story there, rather than force the Goal Setting motif throughout the entire story. Also sometimes include personal relationships, such as with a partner or family member:: Allgemeine Regel: 
-a.	Geschichte als Ganze lesen
-b.	Bestimmen: Wer ist die Hauptperson? Die „dominante“ Person ist die Hauptperson; wenn zwei/mehrere Personen gleich stark, dann die erstgenannte Person als Hauptperson verwenden (primacy Regel)
-c.	Welches Ziel verfolgt die Hauptperson? Wenn explizit genannt (z.B. will, Ziel, ..) dann GS; wenn Ziel nur erschlossen wird, dieses notieren
-d.	Alle Kategorien (s.u.) nur im Hinblick auf das festgelegte Ziel verrechnen.
-e.	Jeder Satz kann verrechnet werden (auch z.B. 2x IA nacheinander)
-f.	In einem Satz kann mehrmals dieselbe Kategorie verrechnet werden (meistens IA), wenn es sich um deutlich getrennte Handlungen handelt (mehrmals verrechnet wird: Der Boxer trainiert und geht die Strategie noch mal im Kopf durch; nicht mehrmals verrechnet wird: Die Trapezkünstlerin macht einen Salto, eine Schraube und landet sicher auf dem Boden.  gleiche Inhaltsklasse der Handlung).  
-g.	Ein Satz kann für mehrere Kategorien verrechnet werden (Er trainierte hart, um zu gewinnen: RP_cause, RP_plan)
-h.	Direkte Rede verrechnen
-
-1.	Selbstbestimmte Zielsetzung (GS: Goal setting)
-
-Kurzbeschreibung: 
-Die Kategorie „selbstbestimmte Zielsetzung“ wird verrechnet, wenn sich eine Person selbstbestimmt dazu entscheidet zu handeln, etwas zu tun und ein Ziel zu erreichen. 
-Scoring decision: 
-Setzt sich eine Person in der Geschichte ganz explizit ein Ziel, das sie erreichen will? Folgen dem Ziel Handlungen oder Andeutungen oder ist eine persönliche Involviertheit zu erkennen?
-Wichtig: Kategorie GS nur verrechnen, wenn tatsächlich instrumentelle Aktivität folgt. Nur 	„Er will…“ reicht nicht aus. Selbstbestimmte Umsetzung des Ziels muss erkennbar 	sein. 
-Verrechnungsregeln: 
--	Die Zielverfolgung wird themenübergreifend (Ach, Aff, Pow, andersthematische Ziele) und unabhängig von der eigentlichen Handlung verrechnet
--	Indikationswörter:  wollen, entscheiden
--	Ziele können in der Vergangenheit, Gegenwart oder Zukunft liegen.
--	Von Etwas träumen wird nicht verrechnet
-Beispiele:
-John will sich entschuldigen. (nicht verrechnet: John will, dass Bill den Mund hält).
-.", output = "text", images = here::here("architect at desk.jpg"))
-
-
-full_response_bench <- generate("ministral-3:14b", "Please read the following German instructions and then write 50 English short story of 5 sentences based on the image input where exactly and only one sentence would be rated with Goal Setting. Output only the story and (GS) after the sentence which would be rated Goal Setting. Make sure to pay close attention to the picture and anchor the story there, rather than force the Goal Setting motif throughout the entire story. Also sometimes include personal relationships, such as with a partner or family member: Allgemeine Regel: 
-a.	Geschichte als Ganze lesen
-b.	Bestimmen: Wer ist die Hauptperson? Die „dominante“ Person ist die Hauptperson; wenn zwei/mehrere Personen gleich stark, dann die erstgenannte Person als Hauptperson verwenden (primacy Regel)
-c.	Welches Ziel verfolgt die Hauptperson? Wenn explizit genannt (z.B. will, Ziel, ..) dann GS; wenn Ziel nur erschlossen wird, dieses notieren
-d.	Alle Kategorien (s.u.) nur im Hinblick auf das festgelegte Ziel verrechnen.
-e.	Jeder Satz kann verrechnet werden (auch z.B. 2x IA nacheinander)
-f.	In einem Satz kann mehrmals dieselbe Kategorie verrechnet werden (meistens IA), wenn es sich um deutlich getrennte Handlungen handelt (mehrmals verrechnet wird: Der Boxer trainiert und geht die Strategie noch mal im Kopf durch; nicht mehrmals verrechnet wird: Die Trapezkünstlerin macht einen Salto, eine Schraube und landet sicher auf dem Boden.  gleiche Inhaltsklasse der Handlung).  
-g.	Ein Satz kann für mehrere Kategorien verrechnet werden (Er trainierte hart, um zu gewinnen: RP_cause, RP_plan)
-h.	Direkte Rede verrechnen
-
-1.	Selbstbestimmte Zielsetzung (GS: Goal setting)
-
-Kurzbeschreibung: 
-Die Kategorie „selbstbestimmte Zielsetzung“ wird verrechnet, wenn sich eine Person selbstbestimmt dazu entscheidet zu handeln, etwas zu tun und ein Ziel zu erreichen. 
-Scoring decision: 
-Setzt sich eine Person in der Geschichte ganz explizit ein Ziel, das sie erreichen will? Folgen dem Ziel Handlungen oder Andeutungen oder ist eine persönliche Involviertheit zu erkennen?
-Wichtig: Kategorie GS nur verrechnen, wenn tatsächlich instrumentelle Aktivität folgt. Nur 	„Er will…“ reicht nicht aus. Selbstbestimmte Umsetzung des Ziels muss erkennbar 	sein. 
-Verrechnungsregeln: 
--	Die Zielverfolgung wird themenübergreifend (Ach, Aff, Pow, andersthematische Ziele) und unabhängig von der eigentlichen Handlung verrechnet
--	Indikationswörter:  wollen, entscheiden
--	Ziele können in der Vergangenheit, Gegenwart oder Zukunft liegen.
--	Von Etwas träumen wird nicht verrechnet
-Beispiele:
-John will sich entschuldigen. (nicht verrechnet: John will, dass Bill den Mund hält).
-.", output = "text", images = here::here("couple by river.jpg"))
-
-full_response_approach <- generate("ministral-3:14b", "Please read the following German instructions and then write 10 English short stories of 3 to 5 sentences based on the image input where exactly and only one sentence would be rated with Goal Setting. Output only the story and (GS) after the sentence which would be rated Goal Setting. Make sure to pay close attention to the picture and anchor the story there, rather than force the Goal Setting motif throughout the entire story. Also sometimes include personal relationships, such as with a partner or family member. Vary the structure of the stories, make sure they don't all follow the same scheme: Allgemeine Regel: 
-a.	Geschichte als Ganze lesen
-b.	Bestimmen: Wer ist die Hauptperson? Die „dominante“ Person ist die Hauptperson; wenn zwei/mehrere Personen gleich stark, dann die erstgenannte Person als Hauptperson verwenden (primacy Regel)
-c.	Welches Ziel verfolgt die Hauptperson? Wenn explizit genannt (z.B. will, Ziel, ..) dann GS; wenn Ziel nur erschlossen wird, dieses notieren
-d.	Alle Kategorien (s.u.) nur im Hinblick auf das festgelegte Ziel verrechnen.
-e.	Jeder Satz kann verrechnet werden (auch z.B. 2x IA nacheinander)
-f.	In einem Satz kann mehrmals dieselbe Kategorie verrechnet werden (meistens IA), wenn es sich um deutlich getrennte Handlungen handelt (mehrmals verrechnet wird: Der Boxer trainiert und geht die Strategie noch mal im Kopf durch; nicht mehrmals verrechnet wird: Die Trapezkünstlerin macht einen Salto, eine Schraube und landet sicher auf dem Boden.  gleiche Inhaltsklasse der Handlung).  
-g.	Ein Satz kann für mehrere Kategorien verrechnet werden (Er trainierte hart, um zu gewinnen: RP_cause, RP_plan)
-h.	Direkte Rede verrechnen
-
-1.	Selbstbestimmte Zielsetzung (GS: Goal setting)
-
-Kurzbeschreibung: 
-Die Kategorie „selbstbestimmte Zielsetzung“ wird verrechnet, wenn sich eine Person selbstbestimmt dazu entscheidet zu handeln, etwas zu tun und ein Ziel zu erreichen. 
-Scoring decision: 
-Setzt sich eine Person in der Geschichte ganz explizit ein Ziel, das sie erreichen will? Folgen dem Ziel Handlungen oder Andeutungen oder ist eine persönliche Involviertheit zu erkennen?
-Wichtig: Kategorie GS nur verrechnen, wenn tatsächlich instrumentelle Aktivität folgt. Nur 	„Er will…“ reicht nicht aus. Selbstbestimmte Umsetzung des Ziels muss erkennbar 	sein. 
-Verrechnungsregeln: 
--	Die Zielverfolgung wird themenübergreifend (Ach, Aff, Pow, andersthematische Ziele) und unabhängig von der eigentlichen Handlung verrechnet
--	Indikationswörter:  wollen, entscheiden
--	Ziele können in der Vergangenheit, Gegenwart oder Zukunft liegen.
--	Von Etwas träumen wird nicht verrechnet
-Beispiele:
-John will sich entschuldigen. (nicht verrechnet: John will, dass Bill den Mund hält).
-.", output = "text", images = here::here("girfriends in cafe with male approaching.jpg"))
+# 
+# #testing
+# # resp <- generate("ministral-3:14b", "what is your name?", output = "text")
+# # resp_img <- generate("ministral-3:14b", "describe this image",  images = "C:/Users/User/Downloads/IMG_20210507_000014_208.jpg", output = "text")
+# full_response_architect <- generate("ministral-3:14b", "Please read the following German instructions and then write 50 English short story of 5 sentences based on the image input where exactly and only one sentence would be rated with Goal Setting. Output only the story and (GS) after the sentence which would be rated Goal Setting. Make sure to pay close attention to the picture and anchor the story there, rather than force the Goal Setting motif throughout the entire story. Also sometimes include personal relationships, such as with a partner or family member:: Allgemeine Regel: 
+# a.	Geschichte als Ganze lesen
+# b.	Bestimmen: Wer ist die Hauptperson? Die „dominante“ Person ist die Hauptperson; wenn zwei/mehrere Personen gleich stark, dann die erstgenannte Person als Hauptperson verwenden (primacy Regel)
+# c.	Welches Ziel verfolgt die Hauptperson? Wenn explizit genannt (z.B. will, Ziel, ..) dann GS; wenn Ziel nur erschlossen wird, dieses notieren
+# d.	Alle Kategorien (s.u.) nur im Hinblick auf das festgelegte Ziel verrechnen.
+# e.	Jeder Satz kann verrechnet werden (auch z.B. 2x IA nacheinander)
+# f.	In einem Satz kann mehrmals dieselbe Kategorie verrechnet werden (meistens IA), wenn es sich um deutlich getrennte Handlungen handelt (mehrmals verrechnet wird: Der Boxer trainiert und geht die Strategie noch mal im Kopf durch; nicht mehrmals verrechnet wird: Die Trapezkünstlerin macht einen Salto, eine Schraube und landet sicher auf dem Boden.  gleiche Inhaltsklasse der Handlung).  
+# g.	Ein Satz kann für mehrere Kategorien verrechnet werden (Er trainierte hart, um zu gewinnen: RP_cause, RP_plan)
+# h.	Direkte Rede verrechnen
+# 
+# 1.	Selbstbestimmte Zielsetzung (GS: Goal setting)
+# 
+# Kurzbeschreibung: 
+# Die Kategorie „selbstbestimmte Zielsetzung“ wird verrechnet, wenn sich eine Person selbstbestimmt dazu entscheidet zu handeln, etwas zu tun und ein Ziel zu erreichen. 
+# Scoring decision: 
+# Setzt sich eine Person in der Geschichte ganz explizit ein Ziel, das sie erreichen will? Folgen dem Ziel Handlungen oder Andeutungen oder ist eine persönliche Involviertheit zu erkennen?
+# Wichtig: Kategorie GS nur verrechnen, wenn tatsächlich instrumentelle Aktivität folgt. Nur 	„Er will…“ reicht nicht aus. Selbstbestimmte Umsetzung des Ziels muss erkennbar 	sein. 
+# Verrechnungsregeln: 
+# -	Die Zielverfolgung wird themenübergreifend (Ach, Aff, Pow, andersthematische Ziele) und unabhängig von der eigentlichen Handlung verrechnet
+# -	Indikationswörter:  wollen, entscheiden
+# -	Ziele können in der Vergangenheit, Gegenwart oder Zukunft liegen.
+# -	Von Etwas träumen wird nicht verrechnet
+# Beispiele:
+# John will sich entschuldigen. (nicht verrechnet: John will, dass Bill den Mund hält).
+# .", output = "text", images = here::here("architect at desk.jpg"))
+# 
+# 
+# full_response_bench <- generate("ministral-3:14b", "Please read the following German instructions and then write 50 English short story of 5 sentences based on the image input where exactly and only one sentence would be rated with Goal Setting. Output only the story and (GS) after the sentence which would be rated Goal Setting. Make sure to pay close attention to the picture and anchor the story there, rather than force the Goal Setting motif throughout the entire story. Also sometimes include personal relationships, such as with a partner or family member: Allgemeine Regel: 
+# a.	Geschichte als Ganze lesen
+# b.	Bestimmen: Wer ist die Hauptperson? Die „dominante“ Person ist die Hauptperson; wenn zwei/mehrere Personen gleich stark, dann die erstgenannte Person als Hauptperson verwenden (primacy Regel)
+# c.	Welches Ziel verfolgt die Hauptperson? Wenn explizit genannt (z.B. will, Ziel, ..) dann GS; wenn Ziel nur erschlossen wird, dieses notieren
+# d.	Alle Kategorien (s.u.) nur im Hinblick auf das festgelegte Ziel verrechnen.
+# e.	Jeder Satz kann verrechnet werden (auch z.B. 2x IA nacheinander)
+# f.	In einem Satz kann mehrmals dieselbe Kategorie verrechnet werden (meistens IA), wenn es sich um deutlich getrennte Handlungen handelt (mehrmals verrechnet wird: Der Boxer trainiert und geht die Strategie noch mal im Kopf durch; nicht mehrmals verrechnet wird: Die Trapezkünstlerin macht einen Salto, eine Schraube und landet sicher auf dem Boden.  gleiche Inhaltsklasse der Handlung).  
+# g.	Ein Satz kann für mehrere Kategorien verrechnet werden (Er trainierte hart, um zu gewinnen: RP_cause, RP_plan)
+# h.	Direkte Rede verrechnen
+# 
+# 1.	Selbstbestimmte Zielsetzung (GS: Goal setting)
+# 
+# Kurzbeschreibung: 
+# Die Kategorie „selbstbestimmte Zielsetzung“ wird verrechnet, wenn sich eine Person selbstbestimmt dazu entscheidet zu handeln, etwas zu tun und ein Ziel zu erreichen. 
+# Scoring decision: 
+# Setzt sich eine Person in der Geschichte ganz explizit ein Ziel, das sie erreichen will? Folgen dem Ziel Handlungen oder Andeutungen oder ist eine persönliche Involviertheit zu erkennen?
+# Wichtig: Kategorie GS nur verrechnen, wenn tatsächlich instrumentelle Aktivität folgt. Nur 	„Er will…“ reicht nicht aus. Selbstbestimmte Umsetzung des Ziels muss erkennbar 	sein. 
+# Verrechnungsregeln: 
+# -	Die Zielverfolgung wird themenübergreifend (Ach, Aff, Pow, andersthematische Ziele) und unabhängig von der eigentlichen Handlung verrechnet
+# -	Indikationswörter:  wollen, entscheiden
+# -	Ziele können in der Vergangenheit, Gegenwart oder Zukunft liegen.
+# -	Von Etwas träumen wird nicht verrechnet
+# Beispiele:
+# John will sich entschuldigen. (nicht verrechnet: John will, dass Bill den Mund hält).
+# .", output = "text", images = here::here("couple by river.jpg"))
+# 
+# full_response_approach <- generate("ministral-3:14b", "Please read the following German instructions and then write 10 English short stories of 3 to 5 sentences based on the image input where exactly and only one sentence would be rated with Goal Setting. Output only the story and (GS) after the sentence which would be rated Goal Setting. Make sure to pay close attention to the picture and anchor the story there, rather than force the Goal Setting motif throughout the entire story. Also sometimes include personal relationships, such as with a partner or family member. Vary the structure of the stories, make sure they don't all follow the same scheme: Allgemeine Regel: 
+# a.	Geschichte als Ganze lesen
+# b.	Bestimmen: Wer ist die Hauptperson? Die „dominante“ Person ist die Hauptperson; wenn zwei/mehrere Personen gleich stark, dann die erstgenannte Person als Hauptperson verwenden (primacy Regel)
+# c.	Welches Ziel verfolgt die Hauptperson? Wenn explizit genannt (z.B. will, Ziel, ..) dann GS; wenn Ziel nur erschlossen wird, dieses notieren
+# d.	Alle Kategorien (s.u.) nur im Hinblick auf das festgelegte Ziel verrechnen.
+# e.	Jeder Satz kann verrechnet werden (auch z.B. 2x IA nacheinander)
+# f.	In einem Satz kann mehrmals dieselbe Kategorie verrechnet werden (meistens IA), wenn es sich um deutlich getrennte Handlungen handelt (mehrmals verrechnet wird: Der Boxer trainiert und geht die Strategie noch mal im Kopf durch; nicht mehrmals verrechnet wird: Die Trapezkünstlerin macht einen Salto, eine Schraube und landet sicher auf dem Boden.  gleiche Inhaltsklasse der Handlung).  
+# g.	Ein Satz kann für mehrere Kategorien verrechnet werden (Er trainierte hart, um zu gewinnen: RP_cause, RP_plan)
+# h.	Direkte Rede verrechnen
+# 
+# 1.	Selbstbestimmte Zielsetzung (GS: Goal setting)
+# 
+# Kurzbeschreibung: 
+# Die Kategorie „selbstbestimmte Zielsetzung“ wird verrechnet, wenn sich eine Person selbstbestimmt dazu entscheidet zu handeln, etwas zu tun und ein Ziel zu erreichen. 
+# Scoring decision: 
+# Setzt sich eine Person in der Geschichte ganz explizit ein Ziel, das sie erreichen will? Folgen dem Ziel Handlungen oder Andeutungen oder ist eine persönliche Involviertheit zu erkennen?
+# Wichtig: Kategorie GS nur verrechnen, wenn tatsächlich instrumentelle Aktivität folgt. Nur 	„Er will…“ reicht nicht aus. Selbstbestimmte Umsetzung des Ziels muss erkennbar 	sein. 
+# Verrechnungsregeln: 
+# -	Die Zielverfolgung wird themenübergreifend (Ach, Aff, Pow, andersthematische Ziele) und unabhängig von der eigentlichen Handlung verrechnet
+# -	Indikationswörter:  wollen, entscheiden
+# -	Ziele können in der Vergangenheit, Gegenwart oder Zukunft liegen.
+# -	Von Etwas träumen wird nicht verrechnet
+# Beispiele:
+# John will sich entschuldigen. (nicht verrechnet: John will, dass Bill den Mund hält).
+# .", output = "text", images = here::here("girfriends in cafe with male approaching.jpg"))
 ## create instructions
 
 ## check text
@@ -166,7 +166,7 @@ OUTPUT FORMAT
 - Do not repeat the scoring rules.
 
 GERMAN SCORING RULES (GENERAL):
-{GERMAN_GENERAL_RULES}
+{german_general_rules}
 
 GERMAN SCORING RULES (CATEGORY {CATEGORY_CODE}):
 {GERMAN_CATEGORY_RULES}"
@@ -269,5 +269,591 @@ categories <- tribble(
   "- The person engages in non-competitive play or playful activity for its own sake, not primarily as a means to a higher goal.",
   "- Play used mainly as a strategy to reach another goal (training, impressing others).\n- Competitive play focused only on winning or external outcomes."
 )
+```
+
+```{r}
+german_general_rules <- "
+Allgemeine Regel (für diese Aufgabe, gekürzt):
+- Geschichte als Ganze lesen.
+- Bestimmen: Wer ist die Hauptperson? (eine zentrale Figur).
+- Welches Ziel verfolgt die Hauptperson? Wenn explizit genannt → GS; wenn nur erschlossen → notieren.
+- Direkte Rede verrechnen.
+- Es wird nur verrechnet, was explizit im Text steht (nicht raten).
+"
+
+
+german_rules <- list(
+
+  ###########################################################################
+  # GOAL SETTING (GS)
+  ###########################################################################
+  GS = "
+Selbstbestimmte Zielsetzung (GS: Goal setting)
+
+Kurzbeschreibung: 
+Die Kategorie „selbstbestimmte Zielsetzung“ wird verrechnet, 
+wenn sich eine Person selbstbestimmt dazu entscheidet zu handeln, 
+etwas zu tun und ein Ziel zu erreichen. 
+
+Scoring decision: 
+Setzt sich eine Person in der Geschichte ganz explizit ein Ziel, das sie erreichen will? 
+Folgen dem Ziel Handlungen oder Andeutungen oder ist eine persönliche Involviertheit zu erkennen?
+
+Wichtig: Kategorie GS nur verrechnen, wenn tatsächlich instrumentelle Aktivität folgt. 
+Nur „Er will…“ reicht nicht aus. Selbstbestimmte Umsetzung des Ziels muss erkennbar sein. 
+
+Verrechnungsregeln: 
+- Die Zielverfolgung wird themenübergreifend (Ach, Aff, Pow, andersthematische Ziele) 
+  und unabhängig von der eigentlichen Handlung verrechnet.
+- Indikationswörter: wollen, entscheiden
+- Ziele können in der Vergangenheit, Gegenwart oder Zukunft liegen.
+- Von Etwas träumen wird nicht verrechnet.
+
+Beispiele:
+John will sich entschuldigen. 
+(nicht verrechnet: John will, dass Bill den Mund hält).
+",
+
+
+  ###########################################################################
+  # INSTRUMENTAL ACTIVITY (IA)
+  ###########################################################################
+  IA = "
+Instrumentelle Aktivität (IA: Instrumental activity)
+
+Kurzbeschreibung: 
+Die Kategorie „instrumentelle Aktivität“ wird verrechnet, 
+wenn eine Person eine selbstbestimmte (personally caused) Aktivität ausführt, 
+die instrumentell zur Zielerreichung ist. 
+
+Scoring decision: 
+Agiert eine Person selbstbestimmt, um ein Ziel zu erreichen?
+
+Verrechnungsregeln: 
+- Entscheidungshilfe: IA, wenn man gedanklich „um zu“ einsetzen könnte. 
+  Dient die Aktivität dazu, das Ziel zu erreichen?
+- Instrumentelle Aktivitäten werden nur verrechnet, wenn sie im Präsens beschrieben werden.
+- „Planen“ (der Zielerreichung) wird als instrumentelle Handlung verrechnet.
+- Aktivitäten, die nicht im Zusammenhang mit dem Ziel stehen, werden nicht verrechnet.
+- „Denken“ genügt nicht, ausser es handelt sich um (instrumentelle) Entscheidungsfindung.
+- Keine Verrechnung, wenn andere (Eltern, Lehrer) wollen, dass die Person die Handlung ausführt, 
+  ausser es findet sich explizit, dass die Person dies auch will.
+
+Beispiele: 
+John entschuldigt sich (im Sinne des vorher genannten Ziels sich zu versöhnen). 
+(nicht verrechnet: John und Bill arbeiten zusammen).
+",
+
+
+  ###########################################################################
+  # REALITY PERCEPTION (RP) – 8 SUBCATEGORIES
+  ###########################################################################
+  RP_cause = "
+Ursachen (causes) (RP_cause)
+
+Eine Person bemerkt eine Ursache-Wirkungs-Beziehung zwischen eigenem Handeln und Outcome; 
+Ziele und Aktivitäten sind realisierbar.
+
+Wichtig:
+- Wenn… Dann-Struktur (wenn er trainiert, dann wird er gewinnen)
+- Um… Zu-Struktur (um besser zu werden, trainierte er hart)
+- Auch nach Zielerreichung: Er gewann, weil er hart trainiert hat.
+
+Beispiel:
+Sie will, dass es ihrem Vater besser geht und will Blut spenden.
+",
+
+  RP_block = "
+Hindernisse (blocks) (RP_block)
+
+Person nimmt Hindernisse auf dem Weg zur Zielerreichung wahr; 
+diese sind keine Ausrede, sondern Bestandteil der Planung.
+
+Wichtig:
+- Hindernisse werden im Voraus antizipiert. 
+- Nicht verrechnen: wenn während IA plötzlich ein Hindernis auftritt.
+
+Beispiel:
+John will seinen Vater fragen, ob er ein neues Fahrrad bekommt. 
+Wenn sein Vater nicht genug Geld hat, wird John arbeiten gehen.
+",
+
+  RP_adjust = "
+Intelligente Anpassung (intelligent adjustment) (RP_adjust)
+
+Realistische Wahrnehmung, dass eine Situation nicht unter eigener Kontrolle ist 
+und entsprechende Anpassung.
+",
+
+  RP_comp = "
+Kompromisse (compromise) (RP_comp)
+
+Kompromisse, die mit Anderen oder Situationen eingegangen werden.  
+Wird kaum verrechnet.
+",
+
+  RP_advice = "
+Annahme von Expertenhilfe oder Rat (RP_advice)
+",
+
+  RP_plan = "
+Planen (planning) (RP_plan)
+
+Planen in der Vergangenheit oder Zukunft.
+
+Wichtig:
+- Planen im Präsens = IA
+- Sonst wie IA, aber zeitlich verschoben.
+- Auch Regelmässigkeiten: Sie trainieren jede Woche; Sie gehen jeden Montag zum Training.
+",
+
+  RP_percept = "
+Wahrnehmung sozialer Interaktionen (perception of social interaction) (RP_percept)
+
+Realistische Einschätzung des Platzes/Stands einer Person in sozialen Beziehungen.
+
+Beispiel:
+Er denkt, dass es vielleicht einfacher wäre, wenn er von seinen Klassenkameraden mehr gemocht würde.
+",
+
+  RP_punish = "
+Bestrafung, Gehorsam und soziale Sanktionen (punishment, obedience, social sanctions) (RP_punish)
+
+Realistische Einschätzung sozialer Sanktionen.
+
+Beispiel:
+Er denkt darüber nach, was ihm sein Vater sagte und wird vielleicht gehorchen.
+",
+
+
+  ###########################################################################
+  # PERSONAL RESPONSIBILITY (PR)
+  ###########################################################################
+  PR_action = "
+Verantwortung für Handlungen und Ziele (PR_action)
+
+Person setzt sich aktiv für Ziele ein, anstatt zu warten.  
+Grosse Überlappung mit IA, aber explizite Indikation nötig: 
+„Er nahm es selbst in die Hand …“
+",
+
+  PR_consequ = "
+Konsequenzen (PR_consequ)
+
+Bereitschaft, die Konsequenzen für eigenes Handeln zu tragen.
+
+Beispiel:
+Da er die Scheibe zerbrochen hatte, wird er sie auch wieder reparieren.
+",
+
+  PR_social = "
+Soziale Verantwortung (PR_social)
+
+Verantwortung für Andere oder die Gesellschaft; anderen helfen.
+",
+
+  PR_concern = "
+Besorgnis um andere (PR_concern)
+
+Sich Sorgen um eine andere Person machen; Wunsch, eine soziale Beziehung wieder herzustellen.
+",
+
+
+  ###########################################################################
+  # SELF-CONFIDENCE (SC)
+  ###########################################################################
+  SC_attain = "
+Zielerreichung oder positiver Ausgang (SC_attain)
+
+Positives Ergebnis des Zielstrebens; muss sich auf das Ziel beziehen; 
+Ergebnis resultiert aus persönlicher Anstrengung.
+
+Beispiel:
+John will sich entschuldigen. Sie versöhnen sich und werden Freunde.
+",
+
+  SC_block = "
+Hindernisse überwinden (SC_block)
+
+Person überwindet Hindernisse, die auf dem Weg zur Zielerreichung auftreten.
+Nicht verrechnen: Er war nervös vor dem Kampf (solange nicht überwunden).
+",
+
+  SC_confidence = "
+Vertrauen in die eigenen Fähigkeiten (SC_confidence)
+
+Beispiel:
+The person is convinced that he has enough experience to master the difficult task.
+",
+
+  SC_affect = "
+Positiver Affekt bei Zielerreichung (SC_affect)
+
+Freude oder Erleichterung bei Zielerreichung.  
+Nur wenn explizit Affekt geäussert wird (freut sich, erleichtert, glücklich).
+",
+
+
+  ###########################################################################
+  # PERSONAL CAUSATION (PC)
+  ###########################################################################
+  PC_challenge = "
+Herausforderung (challenge) (PC_challenge)
+
+Ansicht, dass die Welt eine Herausforderung darstellt (origin) 
+vs. Bedrohung (pawn). Herausforderungen annehmen.
+",
+
+  PC_flow = "
+Involviertheit / self-investment (PC_flow)
+
+Verschmelzen von Selbst und Handlung; Aufgehen in Tätigkeit; ähnlich Flow.
+",
+
+  PC_play = "
+Spiel (play) (PC_play)
+
+Nicht-kompetitives, zielloses Spielen ohne instrumentelle Zielorientierung.
+"
+)
+
+```
+
+```{r}
+build_prompt <- function(cat_code,
+                         categories_tbl,
+                         german_general_rules,
+                         german_rules_list) {
+  
+  cat_row <- categories_tbl %>% dplyr::filter(code == cat_code) %>% dplyr::slice(1)
+
+  # safety check (helps debugging)
+  if (nrow(cat_row) == 0) stop("Unknown cat_code: ", cat_code)
+  if (is.null(german_rules_list[[cat_code]])) stop("No German rules found for cat_code: ", cat_code)
+
+  glue::glue(
+"Write 10 short stories in ENGLISH based on the IMAGE.
+
+FORMAT
+- Output ONLY the 10 stories as numbered items: 1., 2., 3., ...
+- Each story must be 3 to 5 sentences.
+
+IMAGE GROUNDING
+- Each story must mention at least TWO concrete visible details, including:
+  - one physical object/setting detail (e.g., cup, menu, window, table), and
+  - one human/social detail (e.g., facial expression, gesture, distance between people, who is approaching whom).
+
+PROTAGONIST
+- Choose ONE clear main character and keep the story focused on them.
+
+CATEGORY LABELING ({cat_row$code})
+- In EACH story, mark EXACTLY ONE sentence with '{cat_row$label}'.
+- That marked sentence must be the ONLY sentence that truly matches the category definition.
+- Place '{cat_row$label}' at the END of that sentence (exactly like this): \"... {cat_row$label}\"
+
+CATEGORY DEFINITION (PRIMARY)
+Use this checklist as the main rule. Mark a sentence with '{cat_row$label}' ONLY if it matches:
+
+{cat_row$positive_criteria_en}
+
+Do NOT mark it if:
+
+{cat_row$negative_criteria_en}
+
+ANTI-LEAK RULE (IMPORTANT)
+- In each story, only the tagged sentence may contain the defining element(s) that make it qualify for the target category.
+- In all other sentences, avoid category-defining phrasing (including close paraphrases) that could make a second sentence qualify.
+- If a non-tagged sentence starts to qualify, rewrite it into neutral context/action/dialogue while keeping the story coherent.
+- Put all category-defining content into the tagged sentence so the other sentences cannot qualify by accident.
+
+VARIETY
+- Vary the (tagged) sentence position across stories (early/middle/late).
+- In at least 3 of the 10 stories, include a close relationship (partner/friend/family).
+- Vary tone and narrative structure across stories.
+
+SELF-CHECK BEFORE OUTPUT
+- For each story, verify that exactly ONE sentence matches the full category definition.
+  If more than one sentence matches, rewrite until only one does.
+- Ensure each story satisfies the image grounding rules.
+
+GERMAN RULES (TIE-BREAKER ONLY)
+Use the German rules only if needed to resolve ambiguity; otherwise follow the English checklist above.
+
+GERMAN SCORING RULES (GENERAL):
+{german_general_rules}
+
+GERMAN SCORING RULES (CATEGORY {cat_row$code}):
+{german_rules_list[[cat_row$code]]}
+")
+}
+
+```
+
+```{r}
+prompt_gs <- build_prompt(
+  cat_code = "GS",
+  categories_tbl = categories,
+  german_general_rules = german_general_rules,
+  german_rules_list = german_rules
+)
+
+
+# full_response_gs <- generate(
+#   "ministral-3:14b",
+#   prompt_gs,
+#   output = "text",
+#   images = here::here("girfriends in cafe with male approaching.jpg")
+# )
+
+```
+
+```{r}
+# --- 1) inputs ---
+model_name <- "ministral-3:14b"
+
+image_files <- c(
+  "architect at desk.jpg",
+  "couple by river.jpg",
+  "girfriends in cafe with male approaching.jpg"
+)
+
+# codes to run (all)
+codes_to_run <- categories$code
+# or codes_to_run <- c("GS","IA","RP_cause")
+
+n_batches <- 10          # 10 calls
+stories_per_call <- 10   # each call should return 10 stories
+target_per_code <- n_batches * stories_per_call
+
+# --- 2) helper: parse 10 numbered stories from model output ---
+extract_numbered_stories <- function(x) {
+  if (is.null(x) || is.na(x) || !nzchar(trimws(x))) {
+    return(tibble(story_id = integer(), text = character()))
+  }
+
+  # Split at lines that start with "1.", "2.", etc.
+  parts <- stringr::str_split(x, pattern = "\\n(?=\\s*\\d+\\.)")[[1]]
+  parts <- stringr::str_trim(parts)
+  parts <- parts[nzchar(parts)]
+
+  # Remove leading "n." prefix
+  texts <- stringr::str_replace(parts, "^\\s*\\d+\\.\\s*", "")
+
+  tibble(
+    story_id = seq_along(texts),
+    text = texts
+  )
+}
+
+# --- 3) one call = one batch of 10 stories ---
+run_one_batch <- function(cat_code, image_file, batch_id) {
+
+  prompt <- build_prompt(
+    cat_code = cat_code,
+    categories_tbl = categories,
+    german_general_rules = german_general_rules,  # or your general rules object
+    german_rules_list = german_rules
+  )
+
+  raw <- tryCatch(
+    generate(
+      model_name,
+      prompt,
+      output = "text",
+      images = here::here(image_file)
+    ),
+    error = function(e) NA_character_
+  )
+
+  stories <- extract_numbered_stories(raw)
+
+  tibble(
+    image = image_file,
+    code  = cat_code,
+    batch = batch_id,
+    raw_output = raw
+  ) %>%
+    tidyr::crossing(stories)
+}
+
+# --- 4) run full grid: images × codes × batches ---
+results <- tidyr::crossing(
+  image = image_files,
+  code  = codes_to_run,
+  batch = seq_len(n_batches)
+) %>%
+  mutate(
+    data = pmap(list(code, image, batch), run_one_batch)
+  ) %>%
+  select(-image) %>%
+  unnest(data) %>%
+  group_by(image, code) %>%
+  mutate(
+    story_global_id = row_number()
+  ) %>%
+  ungroup()
+
+# --- 5) QC summaries ---
+qc <- results %>%
+  group_by(image, code) %>%
+  summarise(
+    n_stories = n(),
+    n_missing_raw = sum(is.na(raw_output) | raw_output == ""),
+    .groups = "drop"
+  )
+
+print(qc)
+
+# --- 6) optionally enforce exactly 100 per image×code by dropping extras ---
+results_100 <- results %>%
+  group_by(image, code) %>%
+  slice_head(n = target_per_code) %>%
+  ungroup()
+
+# --- 7) save ---
+write_csv(results, "synthetic_stories_by_image_code.csv")
+# saveRDS(results_100, "synthetic_stories_by_image_code.rds")
+```
+
+
+
+
+
+
+
+
+
+
+
+## LLM-Coder
+
+```{r}
+library(jsonlite)
+
+model_name <- "ministral-3:14b"
+
+label_spec_compact <- function(categories_tbl) {
+  categories_tbl %>%
+    transmute(
+      code,
+      name_en,
+      pos = str_replace_all(positive_criteria_en, "\n", " "),
+      neg = str_replace_all(negative_criteria_en, "\n", " ")
+    ) %>%
+    mutate(line = glue("- {code}: {name_en}. INCLUDE if: {pos} EXCLUDE if: {neg}")) %>%
+    pull(line) %>%
+    paste(collapse = "\n")
+}
+
+build_sentence_coding_prompt <- function(sentences, categories_tbl, german_general_rules = NULL) {
+  stopifnot(is.character(sentences), length(sentences) >= 1)
+
+  labels_text <- label_spec_compact(categories_tbl)
+  sentence_block <- paste0(seq_along(sentences), ") ", sentences, collapse = "\n")
+
+  german_block <- ""
+  if (!is.null(german_general_rules)) {
+    german_block <- paste0("\n\nGERMAN RULES (TIE-BREAKER ONLY)\n", german_general_rules)
+  }
+
+  paste0(
+"You are a strict coding assistant.
+
+TASK
+- You will receive a story as a PRE-SPLIT list of sentences.
+- Assign EACH sentence EXACTLY ONE label from the label set below, or NONE.
+- Use the story context (other sentences) when deciding, but label each sentence individually.
+
+RULES
+- Use ONLY what is explicitly stated (no guessing).
+- Prefer NONE if uncertain.
+- Do NOT merge, rewrite, or re-split sentences; treat them exactly as given.
+- Output MUST be valid JSON only (no extra text).
+
+Allowed labels: ", paste0(categories_tbl$code, collapse = ", "), ", NONE
+
+LABEL GUIDANCE (PRIMARY, COMPACT)
+", labels_text, "
+
+OUTPUT FORMAT (JSON ONLY)
+{
+  \"sentences\": [
+    {\"i\": 1, \"label\": \"CODE_OR_NONE\"},
+    ...
+  ]
+}
+
+STORY SENTENCES
+", sentence_block,
+german_block
+  )
+}
+
+code_one_story <- function(sentences,
+                           categories_tbl,
+                           german_general_rules = NULL,
+                           model = model_name,
+                           temperature = 0) {
+
+  prompt <- build_sentence_coding_prompt(sentences, categories_tbl, german_general_rules)
+
+  raw <- generate(
+    model,
+    prompt,
+    output = "text",
+    options = list(temperature = temperature)
+  )
+
+  parsed <- jsonlite::fromJSON(raw)
+
+  out <- as_tibble(parsed$sentences) %>%
+    transmute(
+      sentence_number = as.integer(i),
+      llm_code = as.character(label)
+    )
+
+  #one row per input sentence
+  tibble(sentence_number = seq_along(sentences)) %>%
+    left_join(out, by = "sentence_number") %>%
+    mutate(llm_code = replace_na(llm_code, "NONE"))
+}
+
+```
+
+
+```{r}
+mini <- Autonomy_demographics %>%
+  filter(person_id == first(person_id), story_id_num %in% 1:3)
+
+coded_long <- mini %>% #Autonomy_demographics here if it works well
+  select(person_id, row_id, sentence_number, text_english, story_id_num) %>%
+  group_by(person_id, story_id_num) %>%
+  arrange(sentence_number, .by_group = TRUE) %>%
+  summarise(
+    sentences = list(text_english),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    coded = map(
+      sentences,
+      ~ code_one_story(
+        sentences = .x,
+        categories_tbl = categories,
+        german_general_rules = german_general_rules,
+        temperature = 0
+      )
+    )
+  ) %>%
+  select(person_id, story_id_num, coded) %>%
+  unnest(coded) %>%
+  # join back
+  right_join(
+    Autonomy_demographics %>%
+      select(person_id, row_id, sentence_number, text_english, story_id_num),
+    by = c("person_id", "story_id_num", "sentence_number")
+  ) %>%
+  arrange(person_id, story_id_num, sentence_number)
+
+
 ```
 

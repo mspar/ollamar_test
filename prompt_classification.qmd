@@ -1,0 +1,16 @@
+---
+title: "Prompt-based Classification"
+author: "Marc Sparhuber"
+format: html
+editor: source
+---
+
+```{r}
+# remotes::install_github("hauselin/ollamar")
+library(tidyverse);library(ollamar)
+```
+
+```{r}
+
+```
+
